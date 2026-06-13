@@ -2,7 +2,6 @@ name: Preservation Research Finding
 description: Share old screenshots, notes, links, memories, or source material that may help preservation work.
 title: "[Preservation Research] "
 labels:
-  - research
   - area:research
   - status:new
 body:
