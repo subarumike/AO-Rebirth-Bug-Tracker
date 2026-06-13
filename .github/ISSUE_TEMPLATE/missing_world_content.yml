@@ -1,0 +1,79 @@
+name: Missing World Content
+description: Report a missing NPC, object, door, mission marker, spawn, sign, or world detail.
+title: "[Missing World Content] "
+labels:
+  - bug
+  - area:world
+  - status:new
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when something seems missing from the world or appears in the wrong place.
+
+  - type: textarea
+    id: missing
+    attributes:
+      label: What seems to be missing?
+      description: Describe the missing person, object, place, entrance, sign, mission target, or other world detail.
+      placeholder: The quest NPC should be near the bridge, but I could not find them.
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where did this happen?
+      description: Area, city, dungeon, mission, outdoor zone, or nearby landmark.
+      placeholder: "Example: Tir County, near the bridge west of town"
+    validations:
+      required: true
+
+  - type: textarea
+    id: noticed
+    attributes:
+      label: How did you notice it was missing?
+      description: Tell us what led you to expect something there.
+      placeholder: A mission sent me there, but the target was not present.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to see?
+      description: If you remember how it used to work, describe it simply.
+      placeholder: I remember a door here that led into a small room.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: Can you make it happen again?
+      options:
+        - Yes, every time
+        - Yes, sometimes
+        - I only saw it once
+        - I have not tried yet
+        - I am not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, video, or files
+      description: Drag screenshots, videos, or helpful files into this box. GitHub will upload them and add a link automatically.
+      placeholder: Drag files here or paste screenshots here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Add any other details that may help.
+      placeholder: It appeared after waiting a few minutes, or another player could see it but I could not.
+    validations:
+      required: false

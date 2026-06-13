@@ -1,0 +1,79 @@
+name: Preservation Research Finding
+description: Share old screenshots, notes, links, memories, or source material that may help preservation work.
+title: "[Preservation Research] "
+labels:
+  - research
+  - area:research
+  - status:new
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to share information that may help preserve or verify how AO content used to work.
+
+  - type: textarea
+    id: finding
+    attributes:
+      label: What did you find?
+      description: Describe the finding in simple terms.
+      placeholder: I found an old screenshot showing where an NPC stood in 2003.
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Where did this information come from?
+      description: Website, old forum post, screenshot, archive, video, personal notes, or memory.
+      placeholder: Paste a link if you have one, or describe where it came from.
+    validations:
+      required: true
+
+  - type: input
+    id: relates-to
+    attributes:
+      label: Which part of the game does it relate to?
+      description: Area, item, NPC, quest, event, client, launcher, or another topic.
+      placeholder: "Example: old backyard quest rewards"
+    validations:
+      required: false
+
+  - type: textarea
+    id: useful
+    attributes:
+      label: Why do you think this is useful?
+      description: Tell us what this may help confirm, restore, or compare.
+      placeholder: It shows the old shop list before the content changed.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: Can you make it happen again?
+      options:
+        - Yes
+        - Maybe
+        - No, it is from an old source
+        - Not applicable
+        - I am not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, video, or files
+      description: Drag screenshots, videos, or helpful files into this box. GitHub will upload them and add a link automatically.
+      placeholder: Drag files here or paste screenshots here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Add any other context that may help maintainers check the finding.
+      placeholder: I am not sure about the date, but the screenshot was saved with other 2004 images.
+    validations:
+      required: false

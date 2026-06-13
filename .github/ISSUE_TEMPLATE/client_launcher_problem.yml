@@ -1,0 +1,95 @@
+name: Client / Launcher Problem
+description: Report trouble with installing, patching, launching, logging in, or the game client.
+title: "[Client / Launcher Problem] "
+labels:
+  - bug
+  - area:client
+  - area:launcher
+  - status:new
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when the launcher, login, patching, game start, or game window is not working correctly.
+
+  - type: dropdown
+    id: part
+    attributes:
+      label: What part is having trouble?
+      options:
+        - Launcher
+        - Patching or updating
+        - Login
+        - Starting the game
+        - Character selection
+        - Game window
+        - I am not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what went wrong in your own words.
+      placeholder: The launcher opens, but pressing Play closes it and the game does not start.
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where did this happen?
+      description: Launcher, login screen, character selection, loading screen, in game, or another place.
+      placeholder: "Example: launcher after pressing Play"
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: Share any simple steps you already tried.
+      placeholder: I restarted the launcher and tried again.
+    validations:
+      required: false
+
+  - type: textarea
+    id: computer
+    attributes:
+      label: What computer are you using?
+      description: Share what you know, such as Windows version, laptop or desktop, and graphics card if you know it.
+      placeholder: "Example: Windows 11 desktop, NVIDIA graphics card"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: Can you make it happen again?
+      options:
+        - Yes, every time
+        - Yes, sometimes
+        - I only saw it once
+        - I have not tried yet
+        - I am not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, video, or files
+      description: Drag screenshots, videos, or helpful files into this box. GitHub will upload them and add a link automatically.
+      placeholder: Drag files here or paste screenshots here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Add any other details that may help.
+      placeholder: This started after an update, or it only happens on one computer.
+    validations:
+      required: false

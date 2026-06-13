@@ -1,0 +1,79 @@
+name: Vendor / Shop Issue
+description: Report a shop, seller, item, price, or buying/selling problem.
+title: "[Vendor / Shop Issue] "
+labels:
+  - bug
+  - area:vendor
+  - status:new
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a shop or seller has missing items, wrong items, odd prices, or buying and selling problems.
+
+  - type: input
+    id: shop-or-seller
+    attributes:
+      label: What shop or seller was involved?
+      description: Name the shop, seller, booth, or nearby landmark if you know it.
+      placeholder: "Example: basic weapons shop in Newland"
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Where did this happen?
+      description: Area, city, building, room, or nearby landmark.
+      placeholder: "Example: Newland City, first shop on the left"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what looked wrong or did not work.
+      placeholder: The shop was empty, or I could not buy an item that appeared in the list.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      description: Tell us what you expected to see, buy, sell, or pay.
+      placeholder: I expected the shop to sell starter armor.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: Can you make it happen again?
+      options:
+        - Yes, every time
+        - Yes, sometimes
+        - I only saw it once
+        - I have not tried yet
+        - I am not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, video, or files
+      description: Drag screenshots, videos, or helpful files into this box. GitHub will upload them and add a link automatically.
+      placeholder: Drag files here or paste screenshots here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Add any other details that may help.
+      placeholder: Another player saw the same shop contents, or it changed after relogging.
+    validations:
+      required: false
