@@ -11,7 +11,7 @@ labels=(
   "area:world|Missing or misplaced NPCs, objects, doors, spawns, signs, mission markers, or world content.|0E8A16"
   "area:client|Game client crashes, display issues, UI issues, performance, or game window problems.|FBCA04"
   "area:launcher|Launcher, patching, updating, login handoff, or starting the game.|D93F0B"
-  "area:database|Maintainer-tracked data issue, missing records, mismatched content, or storage-backed content problem.|006B75"
+  "area:database|Maintainer data issue, missing records, mismatched content, or stored content problem.|006B75"
   "area:research|Preservation notes, archive links, old screenshots, videos, memories, or source comparison work.|BFDADC"
 
   "status:new|Newly submitted report that has not been triaged yet.|C2E0C6"
@@ -43,6 +43,16 @@ if ! command -v gh >/dev/null 2>&1; then
   exit 1
 fi
 
+for label in "${labels[@]}"; do
+  IFS='|' read -r name description color <<< "$label"
+  if (( ${#description} > 100 )); then
+    echo "Label description is longer than GitHub's 100 character limit:"
+    echo "- $name: ${#description} characters"
+    echo "Shorten this description before running label setup."
+    exit 1
+  fi
+done
+
 if ! gh auth status >/dev/null 2>&1; then
   echo "GitHub CLI is installed, but you are not logged in."
   echo "Run: gh auth login"
@@ -72,4 +82,3 @@ done
 
 echo
 echo "Label setup complete."
-

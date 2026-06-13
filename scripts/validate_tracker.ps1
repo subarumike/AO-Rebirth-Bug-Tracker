@@ -118,6 +118,83 @@ function Test-YamlWithNpm {
     return $true
 }
 
+function Test-LabelDescriptions {
+    $sources = @(
+        @{
+            Path = "scripts/create_labels.ps1"
+            Pattern = 'Name = "([^"]+)"; Description = "([^"]+)"'
+        },
+        @{
+            Path = "scripts/create_labels.sh"
+            Pattern = '^\s*"([^"|]+)\|([^"|]*)\|[0-9A-Fa-f]{6}"'
+        },
+        @{
+            Path = "docs/label_setup.md"
+            Pattern = '^\| `([^`]+)` \| (.*) \|$'
+        }
+    )
+
+    $hadLongDescription = $false
+    $entriesBySource = @{}
+
+    foreach ($source in $sources) {
+        if (-not (Test-Path $source.Path -PathType Leaf)) {
+            Add-Fail "Missing label source $($source.Path)"
+            continue
+        }
+
+        $text = Get-Content $source.Path -Raw
+        $matches = [regex]::Matches(
+            $text,
+            $source.Pattern,
+            [System.Text.RegularExpressions.RegexOptions]::Multiline
+        )
+        $entries = @{}
+
+        foreach ($match in $matches) {
+            $name = $match.Groups[1].Value
+            $description = $match.Groups[2].Value
+            $entries[$name] = $description
+
+            if ($description.Length -gt 100) {
+                Add-Fail "Label description too long in $($source.Path): $name is $($description.Length) characters"
+                $hadLongDescription = $true
+            }
+        }
+
+        if ($entries.Count -eq 0) {
+            Add-Fail "No label descriptions found in $($source.Path)"
+        }
+
+        $entriesBySource[$source.Path] = $entries
+    }
+
+    $reference = $entriesBySource["scripts/create_labels.ps1"]
+    if ($reference) {
+        foreach ($sourcePath in @("scripts/create_labels.sh", "docs/label_setup.md")) {
+            $entries = $entriesBySource[$sourcePath]
+            if (-not $entries) {
+                continue
+            }
+
+            foreach ($name in $reference.Keys) {
+                if (-not $entries.ContainsKey($name)) {
+                    Add-Fail "Label $name is missing from $sourcePath"
+                    continue
+                }
+
+                if ($entries[$name] -ne $reference[$name]) {
+                    Add-Fail "Label description mismatch for $name between scripts/create_labels.ps1 and $sourcePath"
+                }
+            }
+        }
+    }
+
+    if (-not $hadLongDescription) {
+        Add-Pass "GitHub label descriptions are 100 characters or fewer"
+    }
+}
+
 $issueTemplates = @(
     ".github/ISSUE_TEMPLATE/config.yml",
     ".github/ISSUE_TEMPLATE/gameplay_bug.yml",
@@ -173,6 +250,8 @@ if ((Test-YamlWithPython $issueTemplates) -or (Test-YamlWithNodeModule $issueTem
 else {
     Add-Fail "YAML issue templates did not parse. Install Python with PyYAML or Node.js/npm, then run again."
 }
+
+Test-LabelDescriptions
 
 Write-Host ""
 if ($failures.Count -eq 0) {

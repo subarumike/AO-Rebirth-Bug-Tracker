@@ -11,7 +11,7 @@ Create these labels in GitHub so reports can be sorted quickly. The label names 
 | `area:world` | Missing or misplaced NPCs, objects, doors, spawns, signs, mission markers, or world content. |
 | `area:client` | Game client crashes, display issues, UI issues, performance, or game window problems. |
 | `area:launcher` | Launcher, patching, updating, login handoff, or starting the game. |
-| `area:database` | Maintainer-tracked data issue, missing records, mismatched content, or storage-backed content problem. |
+| `area:database` | Maintainer data issue, missing records, mismatched content, or stored content problem. |
 | `area:research` | Preservation notes, archive links, old screenshots, videos, memories, or source comparison work. |
 
 ## Status Labels
@@ -65,4 +65,3 @@ Create these labels in GitHub so reports can be sorted quickly. The label names 
 9. Repeat for each label.
 
 Colors are optional. Clear names and descriptions matter more than exact colors.
-

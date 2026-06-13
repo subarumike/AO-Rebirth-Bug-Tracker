@@ -9,7 +9,7 @@ $labels = @(
     @{ Name = "area:world"; Description = "Missing or misplaced NPCs, objects, doors, spawns, signs, mission markers, or world content."; Color = "0E8A16" },
     @{ Name = "area:client"; Description = "Game client crashes, display issues, UI issues, performance, or game window problems."; Color = "FBCA04" },
     @{ Name = "area:launcher"; Description = "Launcher, patching, updating, login handoff, or starting the game."; Color = "D93F0B" },
-    @{ Name = "area:database"; Description = "Maintainer-tracked data issue, missing records, mismatched content, or storage-backed content problem."; Color = "006B75" },
+    @{ Name = "area:database"; Description = "Maintainer data issue, missing records, mismatched content, or stored content problem."; Color = "006B75" },
     @{ Name = "area:research"; Description = "Preservation notes, archive links, old screenshots, videos, memories, or source comparison work."; Color = "BFDADC" },
 
     @{ Name = "status:new"; Description = "Newly submitted report that has not been triaged yet."; Color = "C2E0C6" },
@@ -66,6 +66,16 @@ function Invoke-VisibleNative {
 if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
     Write-Host "GitHub CLI (gh) was not found."
     Write-Host "Install it from https://cli.github.com/, then run this script again."
+    exit 1
+}
+
+$longDescriptions = @($labels | Where-Object { $_.Description.Length -gt 100 })
+if ($longDescriptions.Count -gt 0) {
+    Write-Host "One or more label descriptions are longer than GitHub's 100 character limit:"
+    foreach ($label in $longDescriptions) {
+        Write-Host "- $($label.Name): $($label.Description.Length) characters"
+    }
+    Write-Host "Shorten these descriptions before running label setup."
     exit 1
 }
 

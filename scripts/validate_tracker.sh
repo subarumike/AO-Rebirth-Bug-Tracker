@@ -74,6 +74,48 @@ yaml_with_npm() {
   done
 }
 
+check_label_description_source() {
+  local source="$1"
+  local parser="$2"
+  local found=0
+  local rows=""
+
+  if [[ ! -f "$source" ]]; then
+    fail "Missing label source $source"
+    return
+  fi
+
+  case "$parser" in
+    ps1)
+      rows="$(sed -n 's/.*Name = "\([^"]*\)"; Description = "\([^"]*\)".*/\1|\2/p' "$source")"
+      ;;
+    sh)
+      rows="$(sed -n 's/^  "\([^|"]*\)|\([^|"]*\)|[0-9A-Fa-f][0-9A-Fa-f]*"$/\1|\2/p' "$source")"
+      ;;
+    md)
+      rows="$(sed -n 's/^| `\([^`]*\)` | \(.*\) |$/\1|\2/p' "$source")"
+      ;;
+    *)
+      fail "Unknown label description parser for $source"
+      return
+      ;;
+  esac
+
+  while IFS='|' read -r name description; do
+    [[ -n "$name" ]] || continue
+    found=1
+    if (( ${#description} > 100 )); then
+      fail "Label description too long in $source: $name is ${#description} characters"
+    fi
+  done <<< "$rows"
+
+  if [[ "$found" -eq 1 ]]; then
+    pass "Checked label descriptions in $source"
+  else
+    fail "No label descriptions found in $source"
+  fi
+}
+
 issue_templates=(
   ".github/ISSUE_TEMPLATE/config.yml"
   ".github/ISSUE_TEMPLATE/gameplay_bug.yml"
@@ -119,6 +161,10 @@ else
   fail "YAML issue templates did not parse. Install Python with PyYAML or Node.js/npm, then run again."
 fi
 
+check_label_description_source "scripts/create_labels.ps1" "ps1"
+check_label_description_source "scripts/create_labels.sh" "sh"
+check_label_description_source "docs/label_setup.md" "md"
+
 echo
 if [[ "${#failures[@]}" -eq 0 ]]; then
   echo "Tracker validation passed."
@@ -130,4 +176,3 @@ for failure in "${failures[@]}"; do
   echo "- $failure"
 done
 exit 1
-
